@@ -255,6 +255,26 @@ public class JDBCTest {
 }
 ```
 
+Full Examples Response Text:
+```
+INSERT RESPONSE:
+ Inserted User ID: 1
+ - 1 affected rows
+
+USER FETCH RESPONSE:
+ ID: 1
+ Name (in upper-case): ITZSTONLEX
+ Name (without case): itzstonlex
+ Register Time Millis: 22 Aug 2022 10:10:00 GMT
+ Last Update Time Millis: 22 Aug 2022 10:10:00 GMT
+
+ Response indexes: [1, 2, 3, 4, 5]
+ Response labels names: [UPPER_NAME, ID, REGISTER_DATE, LAST_UPDATE_DATE, NAME]
+
+UPDATE RESPONSE:
+ - 1 affected rows
+```
+
 ---
 
 ## SUPPORT ME
