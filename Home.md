@@ -45,5 +45,19 @@ modules created for different technical solutions, namely:
 
 ## CODE EXAMPLES
 
+```java
+import com.itzstonlex.jnq.exception.JnqException;
+import com.itzstonlex.jnq.jdbc.JDBCConnection;
+import com.itzstonlex.jnq.jdbc.JDBCHelper;
+import lombok.NonNull;
+
+public class H2Connection extends JDBCConnection {
+
+    public H2Connection(@NonNull String username, @NonNull String password) throws JnqException {
+        super(JDBCHelper.toH2(), username, password);
+    }
+}
+```
+
 * **JDBC** code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/JDBC">[Go]</a>
 * **NoSQL** code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/NoSQL">[Go]</a>
