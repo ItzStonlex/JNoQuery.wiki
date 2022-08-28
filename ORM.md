@@ -162,7 +162,7 @@ public class ORMTest {
         System.out.println("Find users count: " + usersList.size());
 
         for (User user : usersList) {
-            System.out.println(" - User: " + user);
+            System.out.println(" - " + user);
         }
     }
 }
@@ -173,5 +173,5 @@ Full Examples Response Text:
 Inserted User ID - 1
 User itzstonlex was initialized!
 Find users count: 1
- - User: ORMTest.User(name=itzstonlex, registerTimeMillis=1661721816948, lastUpdateTimeMillis=1661721816948)
+ - User(name=itzstonlex, registerTimeMillis=1661721816948, lastUpdateTimeMillis=1661721816948)
 ```
