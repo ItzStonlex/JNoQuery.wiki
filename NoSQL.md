@@ -1,7 +1,7 @@
-## JDBC EXAMPLES
+## NO SQL EXAMPLES
 
 Link to tests from the project that were used for
-this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jnq-test/src/test/java/com/itzstonlex/jnq/JDBCTest.java">[Go]</a>
+this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jnq-test/src/test/java/com/itzstonlex/jnq/NoSQLTest.java">[Go]</a>
 
 Setup connection examples:
 ```java
