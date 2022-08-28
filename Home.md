@@ -45,4 +45,5 @@ modules created for different technical solutions, namely:
 
 ## CODE EXAMPLES
 
-* **JDBC** Code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/">[Go]</a>
+* **JDBC** code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/JDBC">[Go]</a>
+* **NoSQL** code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/NoSQL">[Go]</a>

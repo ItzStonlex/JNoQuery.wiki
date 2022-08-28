@@ -55,7 +55,7 @@ public class JDBCTest {
     private TableContent usersTable;
   
     public void testContents() {
-        connection.createRequest(usersTable)
+        usersTable.createRequest()
                 .toFactory()
                 .<IndexDataField>fromQuery("CREATE TABLE IF NOT EXISTS `{content}` ({0}, {1}, {2}, {3})")
     
@@ -89,7 +89,7 @@ public class JDBCTest {
     private TableContent usersTable;
     
     public void testInsert() {
-        connection.createRequest(usersTable)
+        usersTable.createRequest()
                 .toFactory()
                 .<ValueDataField>fromQuery("INSERT INTO `{content}` ({name0}, {name1}, {name2}) VALUES (?, ?, ?)")
 
@@ -126,7 +126,7 @@ public class JDBCTest {
     private TableContent usersTable;
 
     public void testFinder() {
-        connection.createRequest(usersTable)
+        usersTable.createRequest()
                 .toFactory()
                 .fromQuery("SELECT {select} FROM `{content}` {where} {group} {sort} LIMIT 50")
 
@@ -183,7 +183,7 @@ public class JDBCTest {
     private TableContent usersTable;
 
     public void testUpdate() {
-        connection.createRequest(usersTable)
+        usersTable.createRequest()
                 .toFactory()
                 .fromQuery("UPDATE `{content}` SET {0} {filter}")
 
