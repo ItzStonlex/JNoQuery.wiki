@@ -10,10 +10,9 @@ this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jn
 Setup connection examples:
 ```java
 import com.itzstonlex.jnq.jdbc.JDBCConnection;
-import com.itzstonlex.jnq.connection.H2Connection;
-import com.itzstonlex.jnq.exception.JnqException;
+import com.itzstonlex.jnq.JnqException;
 import com.itzstonlex.jnq.impl.content.SchemaContent;
-import com.itzstonlex.jnq.impl.content.TableContent;
+import com.itzstonlex.jnq.content.type.TableContent;
 
 public class JDBCTest {
 
@@ -43,10 +42,10 @@ public class JDBCTest {
 Create contents examples:
 ```java
 import com.itzstonlex.jnq.jdbc.JDBCConnection;
-import com.itzstonlex.jnq.exception.JnqException;
+import com.itzstonlex.jnq.JnqException;
 import com.itzstonlex.jnq.field.FieldType;
-import com.itzstonlex.jnq.impl.content.TableContent;
-import com.itzstonlex.jnq.impl.field.IndexDataField;
+import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.content.field.type.IndexField;
 
 public class JDBCTest {
 
@@ -78,9 +77,9 @@ public class JDBCTest {
 **Query** Insert examples:
 ```java
 import com.itzstonlex.jnq.jdbc.JDBCConnection;
-import com.itzstonlex.jnq.exception.JnqException;
-import com.itzstonlex.jnq.impl.content.TableContent;
-import com.itzstonlex.jnq.impl.field.ValueDataField;
+import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.content.field.type.EntryField;
 
 public class JDBCTest {
 
@@ -115,9 +114,9 @@ public class JDBCTest {
 **Query** Finder examples:
 ```java
 import com.itzstonlex.jnq.jdbc.JDBCConnection;
-import com.itzstonlex.jnq.exception.JnqException;
-import com.itzstonlex.jnq.impl.content.TableContent;
-import com.itzstonlex.jnq.impl.field.ValueDataField;
+import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.content.field.type.EntryField;
 
 public class JDBCTest {
 
@@ -171,10 +170,10 @@ public class JDBCTest {
 **Query** Update examples:
 ```java
 import com.itzstonlex.jnq.jdbc.JDBCConnection;
-import com.itzstonlex.jnq.exception.JnqException;
-import com.itzstonlex.jnq.field.FieldOperator;
-import com.itzstonlex.jnq.impl.content.TableContent;
-import com.itzstonlex.jnq.impl.field.ValueDataField;
+import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.content.field.FieldOperator;
+import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.content.field.type.EntryField;
 
 public class JDBCTest {
 

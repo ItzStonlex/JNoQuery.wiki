@@ -69,10 +69,9 @@ public static class User {
 Setup connection examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.connection.H2Connection;
-import com.itzstonlex.jnq.exception.JnqException;
+import com.itzstonlex.jnq.JnqException;
 import com.itzstonlex.jnq.impl.content.SchemaContent;
-import com.itzstonlex.jnq.impl.content.TableContent;
+import com.itzstonlex.jnq.content.type.TableContent;
 
 public class ORMTest {
 
@@ -102,9 +101,9 @@ public class ORMTest {
 **Object** Save examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.exception.JnqException;
-import com.itzstonlex.jnq.impl.content.TableContent;
-import com.itzstonlex.jnq.impl.field.ValueDataField;
+import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.content.field.type.EntryField;
 
 public class ORMTest {
 
@@ -131,9 +130,9 @@ public class ORMTest {
 **Object** Find examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.exception.JnqException;
-import com.itzstonlex.jnq.impl.content.TableContent;
-import com.itzstonlex.jnq.impl.field.ValueDataField;
+import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.content.field.type.EntryField;
 
 public class ORMTest {
 
