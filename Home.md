@@ -46,7 +46,7 @@ modules created for different technical solutions, namely:
 ## CODE EXAMPLES
 
 ```java
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.jdbc.JDBCConnection;
 import com.itzstonlex.jnq.jdbc.JDBCHelper;
 import lombok.NonNull;

@@ -11,7 +11,7 @@ this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jn
 Setup connection examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.impl.content.SchemaContent;
 import com.itzstonlex.jnq.content.type.TableContent;
 
@@ -43,7 +43,7 @@ public class NoSQLTest {
 Create contents examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.field.FieldType;
 import com.itzstonlex.jnq.content.type.TableContent;
 import com.itzstonlex.jnq.content.field.type.IndexField;
@@ -80,7 +80,7 @@ public class NoSQLTest {
 **Query** Insert examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.content.type.TableContent;
 import com.itzstonlex.jnq.content.field.type.EntryField;
 
@@ -117,7 +117,7 @@ public class NoSQLTest {
 **Query** Finder examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.content.type.TableContent;
 import com.itzstonlex.jnq.content.field.type.EntryField;
 
@@ -175,7 +175,7 @@ public class NoSQLTest {
 **Query** Update examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.content.type.TableContent;
 import com.itzstonlex.jnq.content.field.FieldOperator;
 import com.itzstonlex.jnq.content.field.type.EntryField;

@@ -9,6 +9,14 @@ this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jn
 
 by **Annotation** Mapper:
 ```java
+import com.itzstonlex.jnq.orm.annotation.Mapping;
+import com.itzstonlex.jnq.orm.annotation.MappingColumn;
+import com.itzstonlex.jnq.orm.annotation.MappingInitMethod;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
 @Mapping // annotation from JNQ
 @Getter
 @AllArgsConstructor
@@ -69,16 +77,17 @@ public static class User {
 Setup connection examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
 import com.itzstonlex.jnq.impl.content.SchemaContent;
 import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.orm.data.ObjectMappingService;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 
 public class ORMTest {
 
     private ObjectMappingService objectMappings;
   
     public void testConnectionSetup() 
-    throws JnqException {
+    throws JnqObjectMappingException {
 
         JnqConnection connection = new H2Connection("root", "password");
 
@@ -101,9 +110,10 @@ public class ORMTest {
 **Object** Save examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.content.type.TableContent;
 import com.itzstonlex.jnq.content.field.type.EntryField;
+import com.itzstonlex.jnq.orm.data.ObjectMappingService;
 
 public class ORMTest {
 
@@ -130,15 +140,16 @@ public class ORMTest {
 **Object** Find examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.JnqException;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
 import com.itzstonlex.jnq.content.type.TableContent;
 import com.itzstonlex.jnq.content.field.type.EntryField;
+import com.itzstonlex.jnq.orm.data.ObjectMappingService;
 
 public class ORMTest {
 
     private ObjectMappingService objectMappings;
 
-    public void testFinder() {
+    public void testFetch() {
         List<User> usersList = objectMappings.getRequestFactory()
                 .newFinder()
 
