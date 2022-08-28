@@ -61,3 +61,4 @@ public class H2Connection extends JDBCConnection {
 
 * **JDBC** code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/JDBC">[Go]</a>
 * **NoSQL** code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/NoSQL">[Go]</a>
+* **ORM** code examples: <a href="https://github.com/ItzStonlex/JNoQuery/wiki/ORM">[Go]</a>

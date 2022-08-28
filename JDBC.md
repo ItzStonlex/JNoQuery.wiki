@@ -3,9 +3,13 @@
 Link to tests from the project that were used for
 this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jnq-test/src/test/java/com/itzstonlex/jnq/JDBCTest.java">[Go]</a>
 
+---
+
+### Queries:
+
 Setup connection examples:
 ```java
-import com.itzstonlex.jnq.DataConnection;
+import com.itzstonlex.jnq.jdbc.JDBCConnection;
 import com.itzstonlex.jnq.connection.H2Connection;
 import com.itzstonlex.jnq.exception.JnqException;
 import com.itzstonlex.jnq.impl.content.SchemaContent;
@@ -13,7 +17,7 @@ import com.itzstonlex.jnq.impl.content.TableContent;
 
 public class JDBCTest {
 
-    private DataConnection connection;
+    private JDBCConnection connection;
     private TableContent usersTable;
   
     public void testConnectionSetup() 
@@ -21,8 +25,16 @@ public class JDBCTest {
       
         connection = new H2Connection("root", "password");
 
+        // Called here to automatically generate the required schema.
         SchemaContent defaultSchema = connection.getSchema(JDBCHelper.H2_DEFAULT_SCHEMA_NAME);
         usersTable = defaultSchema.newTableInstance("reg_users");
+
+        // because some syntax is not supported in the H2 driver, then in order for some ORM functionality to work correctly, you need to set a different SQL syntax mode.
+        connection.createRequest(defaultSchema)
+                .toFactory()
+                .fromQuery("set mode MySQL")
+                .compile()
+                .updateTransaction();
     }
   
 }
@@ -30,7 +42,7 @@ public class JDBCTest {
 
 Create contents examples:
 ```java
-import com.itzstonlex.jnq.DataConnection;
+import com.itzstonlex.jnq.jdbc.JDBCConnection;
 import com.itzstonlex.jnq.exception.JnqException;
 import com.itzstonlex.jnq.field.FieldType;
 import com.itzstonlex.jnq.impl.content.TableContent;
@@ -38,20 +50,20 @@ import com.itzstonlex.jnq.impl.field.IndexDataField;
 
 public class JDBCTest {
 
-    private DataConnection connection;
+    private JDBCConnection connection;
     private TableContent usersTable;
   
     public void testContents() {
         usersTable.createRequest()
                 .toFactory()
                 .<IndexDataField>fromQuery("CREATE TABLE IF NOT EXISTS `{content}` ({0}, {1}, {2}, {3})")
-    
-                .sessionAppender()
-                .append(IndexDataField.createPrimaryNotNullAutoIncrement("id"))
-                .append(IndexDataField.createNotNull(FieldType.VARCHAR, "name"))
-                .append(IndexDataField.createNotNull(FieldType.LONG, "register_date"))
-                .append(IndexDataField.createNotNull(FieldType.LONG, "last_update_date"))
-                .endpoint()
+
+                .beginCollection()
+                    .add(IndexField.createPrimaryNotNullAutoIncrement("id"))
+                    .add(IndexField.createNotNull(FieldType.VARCHAR, "name"))
+                    .add(IndexField.createNotNull(FieldType.LONG, "register_date"))
+                    .add(IndexField.createNotNull(FieldType.LONG, "last_update_date"))
+                    .endpoint()
     
                 .compile()
                 .updateTransaction();
@@ -65,14 +77,14 @@ public class JDBCTest {
 
 **Query** Insert examples:
 ```java
-import com.itzstonlex.jnq.DataConnection;
+import com.itzstonlex.jnq.jdbc.JDBCConnection;
 import com.itzstonlex.jnq.exception.JnqException;
 import com.itzstonlex.jnq.impl.content.TableContent;
 import com.itzstonlex.jnq.impl.field.ValueDataField;
 
 public class JDBCTest {
 
-    private DataConnection connection;
+    private JDBCConnection connection;
     private TableContent usersTable;
     
     public void testInsert() {
@@ -80,10 +92,10 @@ public class JDBCTest {
                 .toFactory()
                 .<ValueDataField>fromQuery("INSERT INTO `{content}` ({name0}, {name1}, {name2}) VALUES (?, ?, ?)")
 
-                .sessionAppender()
-                    .append(ValueDataField.create("name", "itzstonlex"))
-                    .append(ValueDataField.create("register_date", System.currentTimeMillis()))
-                    .append(ValueDataField.create("last_update_date", System.currentTimeMillis()))
+                .beginCollection()
+                    .add(EntryField.create("name", "itzstonlex"))
+                    .add(EntryField.create("register_date", System.currentTimeMillis()))
+                    .add(EntryField.create("last_update_date", System.currentTimeMillis()))
                     .endpoint()
 
                 .compile()
@@ -102,14 +114,14 @@ public class JDBCTest {
 
 **Query** Finder examples:
 ```java
-import com.itzstonlex.jnq.DataConnection;
+import com.itzstonlex.jnq.jdbc.JDBCConnection;
 import com.itzstonlex.jnq.exception.JnqException;
 import com.itzstonlex.jnq.impl.content.TableContent;
 import com.itzstonlex.jnq.impl.field.ValueDataField;
 
 public class JDBCTest {
 
-    private DataConnection connection;
+    private JDBCConnection connection;
     private TableContent usersTable;
 
     public void testFinder() {
@@ -117,21 +129,21 @@ public class JDBCTest {
                 .toFactory()
                 .fromQuery("SELECT {select} FROM `{content}` {where} {group} {sort} LIMIT 50")
 
-                .sessionSelector("{select}")
+                .beginSelection("{select}")
                     .withUpperCase("name").as("upper_name")
                     .withAll()
 
-                .sessionFilter("{where}")
-                    .and(ValueDataField.create("name", "itzstonlex"))
+                .beginCondition("{where}")
+                    .and(EntryField.create("name", "itzstonlex"))
                     .endpoint()
 
-                .sessionGroup()
-                    .by(ValueDataField.create("id"))
+                .beginGrouping()
+                    .by(EntryField.create("id"))
                     .endpoint()
 
-                .sessionSort()
-                    .byDesc(ValueDataField.create("id"))
-                    .byAsc(ValueDataField.create("name"))
+                .beginSorting()
+                    .byDesc(EntryField.create("id"))
+                    .byAsc(EntryField.create("name"))
                     .endpoint()
 
                 .compile()
@@ -158,7 +170,7 @@ public class JDBCTest {
 
 **Query** Update examples:
 ```java
-import com.itzstonlex.jnq.DataConnection;
+import com.itzstonlex.jnq.jdbc.JDBCConnection;
 import com.itzstonlex.jnq.exception.JnqException;
 import com.itzstonlex.jnq.field.FieldOperator;
 import com.itzstonlex.jnq.impl.content.TableContent;
@@ -166,21 +178,21 @@ import com.itzstonlex.jnq.impl.field.ValueDataField;
 
 public class JDBCTest {
 
-    private DataConnection connection;
+    private JDBCConnection connection;
     private TableContent usersTable;
 
     public void testUpdate() {
         usersTable.createRequest()
                 .toFactory()
-                .fromQuery("UPDATE `{content}` SET {0} {filter}")
+                .fromQuery("UPDATE `{content}` SET {0} {condition}")
 
-                .sessionAppender()
-                    .append(ValueDataField.create("last_update_date", System.currentTimeMillis()))
+                .beginCollection()
+                    .add(EntryField.create("last_update_date", System.currentTimeMillis()))
                     .endpoint()
 
-                .sessionFilter()
-                    .and(FieldOperator.MORE_OR_EQUAL, ValueDataField.create("id", 1))
-                    .and(ValueDataField.create("name", "itzstonlex"))
+                .beginCondition()
+                    .and(FieldOperator.MORE_OR_EQUAL, EntryField.create("id", 1))
+                    .and(EntryField.create("name", "itzstonlex"))
                     .endpoint()
 
                 .compile()
