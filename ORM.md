@@ -14,6 +14,7 @@ import com.itzstonlex.jnq.orm.annotation.MappingID;
 import com.itzstonlex.jnq.orm.annotation.MappingColumn;
 import com.itzstonlex.jnq.orm.annotation.MappingPrimary;
 import com.itzstonlex.jnq.orm.annotation.MappingInitMethod;
+import com.itzstonlex.jnq.orm.annotation.MappingLastUpdateTime;
 import lombok.Getter;
 import lombok.ToString;
 
@@ -22,8 +23,8 @@ import lombok.ToString;
 @ToString
 public static class User {
 
-    @MappingPrimary
-    @MappingID
+    @MappingPrimary // annotation from JNQ
+    @MappingID // annotation from JNQ
     private int id;
 
     @MappingColumn // annotation from JNQ
@@ -33,6 +34,7 @@ public static class User {
     private long registerTimeMillis;
 
     @MappingColumn("last_update_date") // annotation from JNQ
+    @MappingLastUpdateTime(unit = TimeUnit.MILLISECONDS)
     private long lastUpdateTimeMillis;
 
     // required for new instance calling.
@@ -89,7 +91,8 @@ public static class User {
 Setup connection examples:
 ```java
 import com.itzstonlex.jnq.JnqConnection;
-import com.itzstonlex.jnq.impl.content.SchemaContent;
+import com.itzstonlex.jnq.jdbc.JDBCHelper;
+import com.itzstonlex.jnq.content.type.SchemaContent;
 import com.itzstonlex.jnq.content.type.TableContent;
 import com.itzstonlex.jnq.orm.data.ObjectMappingService;
 import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;

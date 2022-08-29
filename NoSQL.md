@@ -30,11 +30,7 @@ public class NoSQLTest {
         usersTable = defaultSchema.newTableInstance("reg_users");
 
         // because some syntax is not supported in the H2 driver, then in order for some ORM functionality to work correctly, you need to set a different SQL syntax mode.
-        connection.createRequest(defaultSchema)
-                .toFactory()
-                .fromQuery("set mode MySQL")
-                .compile()
-                .updateTransaction();
+        JDBCHelper.updateSyntaxMode(defaultSchema, "MySQL");
     }
   
 }
