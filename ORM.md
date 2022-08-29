@@ -34,7 +34,7 @@ public static class User {
     private long registerTimeMillis;
 
     @MappingColumn("last_update_date") // annotation from JNQ
-    @MappingLastUpdateTime(unit = TimeUnit.MILLISECONDS)
+    @MappingLastUpdateTime(unit = TimeUnit.MILLISECONDS) // annotation from JNQ
     private long lastUpdateTimeMillis;
 
     // required for new instance calling.
