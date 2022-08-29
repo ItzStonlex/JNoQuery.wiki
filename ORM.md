@@ -101,7 +101,7 @@ public class ORMTest {
     private ObjectMappingService objectMappings;
   
     public void testConnectionSetup() 
-    throws JnqObjectMappingException {
+    throws JnqException {
 
         JnqConnection connection = new H2Connection("root", "password");
 
@@ -128,9 +128,10 @@ public class ORMTest {
 
     private ObjectMappingService objectMappings;
     
-    public void testSave() {
+    public void testSaving()
+    throws JnqObjectMappingException {
+        
         User user = new User("itzstonlex", System.currentTimeMillis());
-
         objectMappings.getRequestFactory()
                 .beginSaving()
                 
@@ -162,7 +163,9 @@ public class ORMTest {
 
     private ObjectMappingService objectMappings;
 
-    public void testFetch() {
+    public void testSearch()
+    throws JnqObjectMappingException {
+        
         List<User> usersList = objectMappings.getRequestFactory()
                 .beginSearch()
 
