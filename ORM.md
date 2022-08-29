@@ -21,7 +21,7 @@ import lombok.ToString;
 @MappingEntity // annotation from JNQ
 @Getter
 @ToString
-public static class User {
+public class User {
 
     @MappingPrimary // annotation from JNQ
     @MappingID // annotation from JNQ
@@ -41,10 +41,9 @@ public static class User {
     private User() {}
 
     // You object realisations.
-    public User(String name, long registerTimeMillis, long lastUpdateTimeMillis) {
+    public User(String name, long registerTimeMillis) {
         this.name = name;
         this.registerTimeMillis = registerTimeMillis;
-        this.lastUpdateTimeMillis = lastUpdateTimeMillis;
     }
 
     @MappingInitMethod // annotation from JNQ
@@ -60,7 +59,7 @@ by **Serialization** Mapper:
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
-public static class User implements java.io.Serializable {
+public class User implements java.io.Serializable {
 
     private String name;
 
@@ -75,7 +74,7 @@ by **JSON** Mapper:
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
-public static class User {
+public class User {
 
     private String name;
 
@@ -130,16 +129,20 @@ public class ORMTest {
     private ObjectMappingService objectMappings;
     
     public void testSave() {
+        User user = new User("itzstonlex", System.currentTimeMillis());
+
         objectMappings.getRequestFactory()
                 .newUpdate()
 
                 .markAutomapping()
                 .compile()
 
-                .save(new User("itzstonlex", System.currentTimeMillis(), System.currentTimeMillis()))
+                .save(user)
                 .thenAccept(userID -> {
-                    
-                    System.out.println("Inserted User ID - " + userID);
+
+                    assertEquals(userID, 1);
+
+                    System.out.println("Inserted User ID - " + (user.id = userID));
                 });
     }
 }    
