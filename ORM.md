@@ -57,7 +57,7 @@ by **Serialization** Mapper:
 ```java
 @Getter
 @AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor // required for new instance calling.
 @ToString
 public class User implements java.io.Serializable {
 
@@ -72,7 +72,7 @@ by **JSON** Mapper:
 ```java
 @Getter
 @AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor // required for new instance calling.
 @ToString
 public class User {
 
@@ -132,7 +132,9 @@ public class ORMTest {
         User user = new User("itzstonlex", System.currentTimeMillis());
 
         objectMappings.getRequestFactory()
-                .newUpdate()
+                .beginSaving()
+                
+                .checkAvailability()
 
                 .markAutomapping()
                 .compile()
@@ -162,9 +164,9 @@ public class ORMTest {
 
     public void testFetch() {
         List<User> usersList = objectMappings.getRequestFactory()
-                .newFinder()
+                .beginSearch()
 
-                .limit(100)
+                .markLimit(100)
                 .and(FieldOperator.MORE_OR_EQUAL, EntryField.create("id", 1))
 
                 .markAutomapping()
