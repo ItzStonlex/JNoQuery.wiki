@@ -32,7 +32,8 @@ modules created for different technical solutions, namely:
   * MariaDB;
   * SQLite;
   * ClickHouse;
-  * PostgreSQL.
+  * PostgreSQL;
+  * *etc.*
   
 <br>
   
