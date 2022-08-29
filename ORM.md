@@ -183,5 +183,5 @@ Full Examples of Response Text:
 Inserted User ID - 1
 User itzstonlex was initialized!
 Find users count: 1
- - User(id=1, name=itzstonlex, registerTimeMillis=1661721816948, lastUpdateTimeMillis=1661721816948)
+ - User(id=1, name=itzstonlex, registerTimeMillis=1661781076740, lastUpdateTimeMillis=1661781076768)
 ```
