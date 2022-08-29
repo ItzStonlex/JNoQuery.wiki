@@ -9,7 +9,7 @@ this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jn
 
 by **Annotation** Mapper:
 ```java
-import com.itzstonlex.jnq.orm.annotation.Mapping;
+import com.itzstonlex.jnq.orm.annotation.MappingEntity;
 import com.itzstonlex.jnq.orm.annotation.MappingID;
 import com.itzstonlex.jnq.orm.annotation.MappingColumn;
 import com.itzstonlex.jnq.orm.annotation.MappingPrimary;
@@ -18,7 +18,7 @@ import com.itzstonlex.jnq.orm.annotation.MappingLastUpdateTime;
 import lombok.Getter;
 import lombok.ToString;
 
-@Mapping // annotation from JNQ
+@MappingEntity // annotation from JNQ
 @Getter
 @ToString
 public static class User {
