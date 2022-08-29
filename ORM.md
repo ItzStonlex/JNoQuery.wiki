@@ -10,19 +10,21 @@ this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jn
 by **Annotation** Mapper:
 ```java
 import com.itzstonlex.jnq.orm.annotation.Mapping;
+import com.itzstonlex.jnq.orm.annotation.MappingID;
 import com.itzstonlex.jnq.orm.annotation.MappingColumn;
+import com.itzstonlex.jnq.orm.annotation.MappingPrimary;
 import com.itzstonlex.jnq.orm.annotation.MappingInitMethod;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 @Mapping // annotation from JNQ
 @Getter
-@AllArgsConstructor
-@NoArgsConstructor
 @ToString
 public static class User {
+
+    @MappingPrimary
+    @MappingID
+    private int id;
 
     @MappingColumn // annotation from JNQ
     private String name;
@@ -32,6 +34,16 @@ public static class User {
 
     @MappingColumn("last_update_date") // annotation from JNQ
     private long lastUpdateTimeMillis;
+
+    // required for new instance calling.
+    private User() {}
+
+    // You object realisations.
+    public User(String name, long registerTimeMillis, long lastUpdateTimeMillis) {
+        this.name = name;
+        this.registerTimeMillis = registerTimeMillis;
+        this.lastUpdateTimeMillis = lastUpdateTimeMillis;
+    }
 
     @MappingInitMethod // annotation from JNQ
     private void init() {
@@ -93,15 +105,10 @@ public class ORMTest {
 
         // Called here to automatically generate the required schema.
         SchemaContent defaultSchema = connection.getSchema(JDBCHelper.H2_DEFAULT_SCHEMA_NAME);
-
         objectMappings = ObjectMappingService.instanceOf(defaultSchema, "reg_users");
 
         // because some syntax is not supported in the H2 driver, then in order for some ORM functionality to work correctly, you need to set a different SQL syntax mode.
-        connection.createRequest(defaultSchema)
-                .toFactory()
-                .fromQuery("set mode MySQL")
-                .compile()
-                .updateTransaction();
+        JDBCHelper.updateSyntaxMode(defaultSchema, "MySQL");
     }
   
 }
