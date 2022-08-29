@@ -132,6 +132,7 @@ public class ORMTest {
     throws JnqObjectMappingException {
         
         User user = new User("itzstonlex", System.currentTimeMillis());
+        
         objectMappings.getRequestFactory()
                 .beginSaving()
                 
