@@ -9,24 +9,23 @@ this documentation: <a href="https://github.com/ItzStonlex/JNoQuery/blob/main/jn
 
 by **Annotation** Mapper:
 ```java
-import com.itzstonlex.jnq.orm.annotation.MappingEntity;
-import com.itzstonlex.jnq.orm.annotation.MappingID;
-import com.itzstonlex.jnq.orm.annotation.MappingColumn;
-import com.itzstonlex.jnq.orm.annotation.MappingPrimary;
-import com.itzstonlex.jnq.orm.annotation.MappingInitMethod;
-import com.itzstonlex.jnq.orm.annotation.MappingLastUpdateTime;
+import com.itzstonlex.jnq.orm.annotation.*;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.ToString;
+
+import java.util.concurrent.TimeUnit;
 
 @MappingEntity // annotation from JNQ
 @Getter
 @ToString
 public class User {
 
-    @MappingPrimary // annotation from JNQ
+    @Setter
     @MappingID // annotation from JNQ
     private int id;
 
+    @MappingPrimary
     @MappingColumn // annotation from JNQ
     private String name;
 
@@ -38,7 +37,8 @@ public class User {
     private long lastUpdateTimeMillis;
 
     // required for new instance calling.
-    private User() {}
+    private User() {
+    }
 
     // You object realisations.
     public User(String name, long registerTimeMillis) {
@@ -48,7 +48,7 @@ public class User {
 
     @MappingInitMethod // annotation from JNQ
     private void init() {
-        System.out.println("User " + name + " was initialized!");
+        System.out.println("User `" + name + "` was initialized!");
     }
 }
 ```
@@ -193,4 +193,67 @@ Inserted User ID - 1
 User itzstonlex was initialized!
 Find users count: 1
  - User(id=1, name=itzstonlex, registerTimeMillis=1661781076740, lastUpdateTimeMillis=1661781076768)
+```
+
+---
+
+### Repositories Management
+
+For user examples:
+```java
+import com.itzstonlex.jnq.content.field.FieldOperator;
+import com.itzstonlex.jnq.orm.data.repository.annotation.EntityParam;
+import com.itzstonlex.jnq.orm.data.repository.annotation.FindEntity;
+import com.itzstonlex.jnq.orm.data.repository.annotation.FindEntityList;
+import com.itzstonlex.jnq.orm.data.repository.annotation.SaveEntity;
+
+import java.util.List;
+
+public interface UserRepository {
+
+    @SaveEntity
+    void save(User user);
+
+    @FindEntity
+    User findByID(@EntityParam(name = "id") int id);
+
+    @FindEntity
+    User findByName(@EntityParam(name = "name") String name);
+
+    @FindEntityList(limit = 100)
+    List<User> findListByName(@EntityParam(operator = FieldOperator.LIKE, name = "name") String name);
+}
+```
+
+Test **User Object** Save & Search examples:
+```java
+import com.itzstonlex.jnq.JnqConnection;
+import com.itzstonlex.jnq.orm.exception.JnqObjectMappingException;
+import com.itzstonlex.jnq.content.type.TableContent;
+import com.itzstonlex.jnq.content.field.type.EntryField;
+import com.itzstonlex.jnq.orm.data.ObjectMappingService;
+
+public class ORMTest {
+
+    private ObjectMappingService objectMappings;
+    
+    private User user;
+
+    public void testRepository()
+    throws JnqObjectMappingException {
+
+        EntityRepositoryContext entityRepositoryContext = objectMappings.getEntityRepositoryContext();
+
+        UserRepository repository = entityRepositoryContext.makeRepository(UserRepository.class);
+
+        repository.save(user);
+
+        User userByName = repository.findByName("itzstonlex");
+        User userByID = repository.findByID(1);
+
+        if (userByName.equals(userByID)) {
+            System.out.println("It`s worked!");
+        }
+    }
+}
 ```
